@@ -69,6 +69,8 @@ web_modules/
 .env
 .env.*
 !.env.example
+# Dane wspólnej bazy idą na GitHuba, żeby były na obu laptopach (repozytorium musi być prywatne)
+!backend/.env
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
