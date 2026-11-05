@@ -7,11 +7,6 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import pl.zpo.muzeum.service.ModelStorageService;
 
-/**
- * Konfiguracja warstwy web:
- *  1) CORS – pozwala frontendowi z innego portu (Vite: 5173) wołać API na porcie 8080,
- *  2) udostępnienie wgranych modeli 3D jako zwykłych plików pod /models/**.
- */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
@@ -36,7 +31,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        String location = modelStorageService.getModelsDir().toUri().toString(); // np. file:/C:/.../uploads/
+        String location = modelStorageService.getModelsDir().toUri().toString();
         registry.addResourceHandler("/models/**")
                 .addResourceLocations(location.endsWith("/") ? location : location + "/");
     }

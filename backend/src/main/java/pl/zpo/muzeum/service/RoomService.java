@@ -13,10 +13,6 @@ import pl.zpo.muzeum.model.Room;
 import pl.zpo.muzeum.repository.ExhibitRepository;
 import pl.zpo.muzeum.repository.RoomRepository;
 
-/**
- * Logika biznesowa dotycząca sal. Kontroler tylko przekazuje tu dane,
- * a serwis decyduje, co wolno zrobić, i rozmawia z repozytoriami.
- */
 @Service
 @Transactional
 public class RoomService {
@@ -24,7 +20,6 @@ public class RoomService {
     private final RoomRepository roomRepository;
     private final ExhibitRepository exhibitRepository;
 
-    /** Wstrzykiwanie zależności przez konstruktor – Spring sam poda gotowe repozytoria. */
     public RoomService(RoomRepository roomRepository, ExhibitRepository exhibitRepository) {
         this.roomRepository = roomRepository;
         this.exhibitRepository = exhibitRepository;
@@ -32,7 +27,6 @@ public class RoomService {
 
     @Transactional(readOnly = true)
     public List<RoomResponse> findAll() {
-        // PostgreSQL bez sortowania może zmieniać kolejność wierszy, np. po edycji.
         return roomRepository.findAll(Sort.by("id")).stream()
                 .map(this::toResponse)
                 .toList();
@@ -58,7 +52,6 @@ public class RoomService {
         if (nameChanged && roomRepository.existsByNameIgnoreCase(request.name())) {
             throw new BusinessRuleException("Sala o nazwie '" + request.name() + "' już istnieje");
         }
-        // Nie można usunąć postumentów, na których coś stoi.
         if (exhibitRepository.existsByRoomIdAndSlotGreaterThanEqual(id, request.slotCount())) {
             throw new BusinessRuleException(
                     "Nie można zmniejszyć sali do " + request.slotCount() + " postumentów – dalsze są zajęte");
@@ -67,7 +60,6 @@ public class RoomService {
         room.setName(request.name());
         room.setDescription(request.description());
         room.setSlotCount(request.slotCount());
-        // save() nie jest potrzebne – w transakcji Hibernate sam zapisze zmiany obiektu.
         return toResponse(room);
     }
 
@@ -79,7 +71,6 @@ public class RoomService {
         roomRepository.delete(room);
     }
 
-    /** Używane też przez ExhibitService. */
     @Transactional(readOnly = true)
     public Room getRoom(Long id) {
         return roomRepository.findById(id)

@@ -2,7 +2,6 @@ package pl.zpo.muzeum.dto;
 
 import pl.zpo.muzeum.model.Room;
 
-/** Dane sali zwracane do frontendu (JSON). */
 public record RoomResponse(
         Long id,
         String name,

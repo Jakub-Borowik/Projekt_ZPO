@@ -3,7 +3,6 @@ package pl.zpo.muzeum.exception;
 import java.time.Instant;
 import java.util.Map;
 
-/** Jednolity format błędu zwracany przez API. fieldErrors jest wypełnione tylko przy błędach walidacji. */
 public record ErrorResponse(
         int status,
         String error,

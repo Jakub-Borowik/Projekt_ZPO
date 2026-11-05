@@ -30,14 +30,13 @@ public class ExhibitService {
         this.artistService = artistService;
     }
 
-    /** Wszystkie eksponaty albo – gdy podano roomId – tylko z jednej sali. */
     @Transactional(readOnly = true)
     public List<ExhibitResponse> findAll(Long roomId) {
         List<Exhibit> exhibits;
         if (roomId == null) {
             exhibits = exhibitRepository.findAll(Sort.by("id"));
         } else {
-            roomService.getRoom(roomId); // 404, jeśli sala nie istnieje
+            roomService.getRoom(roomId);
             exhibits = exhibitRepository.findByRoomIdOrderBySlotAsc(roomId);
         }
         return exhibits.stream().map(ExhibitResponse::from).toList();
@@ -67,7 +66,6 @@ public class ExhibitService {
         Artist artist = findArtistOrNull(request.artistId());
         checkSlot(room, request.slot());
 
-        // Postument może być zajęty tylko przez ten sam eksponat (gdy go nie przesuwamy).
         boolean movedToOtherPlace = !room.getId().equals(exhibit.getRoom().getId())
                 || request.slot() != exhibit.getSlot();
         if (movedToOtherPlace && exhibitRepository.existsByRoomIdAndSlot(room.getId(), request.slot())) {

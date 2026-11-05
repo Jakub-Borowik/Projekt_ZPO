@@ -11,10 +11,6 @@ import org.springframework.web.multipart.MultipartFile;
 import pl.zpo.muzeum.dto.ModelUploadResponse;
 import pl.zpo.muzeum.service.ModelStorageService;
 
-/**
- * Upload plików 3D. Frontend wysyła plik (form-data, pole "file"),
- * dostaje adres, a potem zapisuje go w eksponacie jako modelUrl.
- */
 @RestController
 @RequestMapping("/api/models")
 public class ModelFileController {

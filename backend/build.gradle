@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.7'
+    id 'org.springframework.boot' version '4.1.2'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -8,7 +8,6 @@ group = 'pl.zpo'
 version = '0.0.1-SNAPSHOT'
 
 java {
-    // Kod kompiluje się pod Javę 25, więc wymaga JDK 25 lub nowszego.
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
@@ -18,22 +17,18 @@ repositories {
 }
 
 dependencies {
-    // REST API (kontrolery, JSON)
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    // Baza danych przez JPA/Hibernate (encje + repozytoria)
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    // Walidacja danych wejściowych (@NotBlank, @Min ...)
     implementation 'org.springframework.boot:spring-boot-starter-validation'
 
-    // Sterownik bazy PostgreSQL w chmurze (adres podaje się w pliku .env)
     runtimeOnly 'org.postgresql:postgresql'
 
-    // Automatyczny restart aplikacji po zmianie kodu (tylko w trakcie developmentu)
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    // Tymczasowy PostgreSQL uruchamiany na czas testów, żeby nie dotykały wspólnej bazy
+    // Mockowa baza do testów
     testImplementation 'io.zonky.test:embedded-postgres:2.1.0'
 }
 

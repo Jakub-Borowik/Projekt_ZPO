@@ -29,7 +29,6 @@ public class ExhibitController {
         this.exhibitService = exhibitService;
     }
 
-    /** GET /api/exhibits albo GET /api/exhibits?roomId=1 */
     @GetMapping
     public List<ExhibitResponse> getAll(@RequestParam(required = false) Long roomId) {
         return exhibitService.findAll(roomId);
@@ -40,7 +39,6 @@ public class ExhibitController {
         return exhibitService.findById(id);
     }
 
-    /** Lista kategorii do selecta w formularzu. */
     @GetMapping("/categories")
     public ExhibitCategory[] getCategories() {
         return ExhibitCategory.values();

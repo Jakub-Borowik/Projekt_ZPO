@@ -17,10 +17,6 @@ import pl.zpo.muzeum.dto.RoomRequest;
 import pl.zpo.muzeum.dto.RoomResponse;
 import pl.zpo.muzeum.service.RoomService;
 
-/**
- * Kontroler = "drzwi" do aplikacji. Mapuje adresy HTTP na metody serwisu.
- * @RestController -> wartości zwracane z metod są automatycznie zamieniane na JSON.
- */
 @RestController
 @RequestMapping("/api/rooms")
 public class RoomController {

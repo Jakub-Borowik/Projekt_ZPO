@@ -4,10 +4,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
-/**
- * Sala muzeum. Każda sala ma stałą liczbę postumentów (slotCount),
- * na których frontend ustawia modele 3D eksponatów.
- */
 @Entity
 @Table(name = "rooms")
 public class Room extends BaseEntity {
@@ -21,7 +17,6 @@ public class Room extends BaseEntity {
     @Column(nullable = false)
     private int slotCount;
 
-    /** Konstruktor bez argumentów jest wymagany przez JPA. */
     protected Room() {
     }
 

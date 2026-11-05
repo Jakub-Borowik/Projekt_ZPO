@@ -16,10 +16,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 import pl.zpo.muzeum.dto.ModelUploadResponse;
 
-/**
- * Zapisuje wgrane modele 3D na dysku w folderze app.models.dir (domyślnie ./uploads).
- * Pliki są potem dostępne pod adresem /models/{nazwa} (patrz WebConfig).
- */
+
 @Service
 public class ModelStorageService {
 
@@ -27,7 +24,6 @@ public class ModelStorageService {
 
     private final Path modelsDir;
 
-    /** @Value wstrzykuje wartość z application.properties. */
     public ModelStorageService(@Value("${app.models.dir}") String modelsDir) {
         this.modelsDir = Path.of(modelsDir).toAbsolutePath().normalize();
     }
@@ -43,7 +39,6 @@ public class ModelStorageService {
             throw new IllegalArgumentException("Dozwolone są tylko pliki .glb i .gltf");
         }
 
-        // Losowa nazwa – brak kolizji i brak problemów z polskimi znakami/spacjami.
         String storedName = UUID.randomUUID() + "." + extension.toLowerCase(Locale.ROOT);
         try (InputStream in = file.getInputStream()) {
             Files.createDirectories(modelsDir);

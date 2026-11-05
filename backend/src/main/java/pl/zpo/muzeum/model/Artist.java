@@ -4,7 +4,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
-/** Twórca eksponatu. */
 @Entity
 @Table(name = "artists")
 public class Artist extends BaseEntity {

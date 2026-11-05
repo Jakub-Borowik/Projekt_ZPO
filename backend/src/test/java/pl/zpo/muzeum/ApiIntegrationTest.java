@@ -14,8 +14,8 @@ import java.io.IOException;
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -23,11 +23,6 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Testy całej aplikacji: uruchamiają Springa z tymczasowym PostgreSQL
- * i wysyłają prawdziwe żądania HTTP (przez MockMvc) do kontrolerów.
- * @Transactional -> po każdym teście zmiany w bazie są cofane.
- */
 @SpringBootTest(properties = {
         "spring.jpa.hibernate.ddl-auto=create-drop",
         "app.models.dir=build/test-uploads"
@@ -36,13 +31,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 class ApiIntegrationTest {
 
-    // Sala A z danych startowych: id 1, 6 postumentów, zajęte 0 i 1.
     private static final long ROOM_A = 1L;
 
     @Autowired
     private MockMvc mockMvc;
 
-    /** Testy nigdy nie łączą się ze wspólną bazą z pliku .env – create-drop skasowałoby jej tabele. */
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) throws IOException {
         EmbeddedPostgres postgres = EmbeddedPostgres.start();
@@ -95,7 +88,6 @@ class ApiIntegrationTest {
 
     @Test
     void missingSlotReturns400InsteadOfDefaultingToZero() throws Exception {
-        // Brak pola "slot" nie może oznaczać postumentu 0.
         String bodyWithoutSlot = """
                 { "name": "Bez postumentu", "category": "SCULPTURE", "roomId": %d }
                 """.formatted(ROOM_A);

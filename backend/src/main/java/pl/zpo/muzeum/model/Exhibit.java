@@ -9,10 +9,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
-/**
- * Eksponat stojący na konkretnym postumencie (slot) w konkretnej sali.
- * Para (room_id, slot) jest unikalna – na jednym postumencie stoi jeden eksponat.
- */
 @Entity
 @Table(name = "exhibits",
         uniqueConstraints = @UniqueConstraint(columnNames = {"room_id", "slot"}))
@@ -28,24 +24,19 @@ public class Exhibit extends BaseEntity {
     @Column(nullable = false, length = 30)
     private ExhibitCategory category;
 
-    /** Rok powstania – może być nieznany. ("year" to słowo kluczowe SQL, stąd inna nazwa kolumny.) */
     @Column(name = "creation_year")
     private Integer year;
 
-    /** Adres pliku .glb/.gltf, np. "/models/abc.glb" albo pełny URL. */
     @Column(length = 500)
     private String modelUrl;
 
-    /** Numer postumentu w sali: 0 .. room.slotCount-1. */
     @Column(nullable = false)
     private int slot;
 
-    /** Wiele eksponatów -> jedna sala (w tabeli kolumna room_id). */
     @ManyToOne(optional = false)
     @JoinColumn(name = "room_id", nullable = false)
     private Room room;
 
-    /** Wiele eksponatów -> jeden artysta (opcjonalnie). */
     @ManyToOne
     @JoinColumn(name = "artist_id")
     private Artist artist;

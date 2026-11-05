@@ -12,11 +12,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-/**
- * Łapie wyjątki rzucone w dowolnym kontrolerze/serwisie i zamienia je
- * na czytelną odpowiedź JSON z odpowiednim kodem HTTP.
- * Dzięki temu kontrolery nie muszą mieć bloków try/catch.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -35,13 +30,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
-    /** Nieczytelny JSON albo zła wartość enuma, np. "category": "COS_TAM". */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException ex) {
         return build(HttpStatus.BAD_REQUEST, "Niepoprawny format danych (JSON)");
     }
 
-    /** Błędy adnotacji walidacyjnych (@NotBlank, @Min ...) z obiektów oznaczonych @Valid. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> fieldErrors = new LinkedHashMap<>();

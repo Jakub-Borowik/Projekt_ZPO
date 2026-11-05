@@ -11,10 +11,6 @@ import pl.zpo.muzeum.repository.ArtistRepository;
 import pl.zpo.muzeum.repository.ExhibitRepository;
 import pl.zpo.muzeum.repository.RoomRepository;
 
-/**
- * Wypełnia pustą bazę przykładowymi danymi przy starcie aplikacji,
- * żeby frontend od razu miał co wyświetlić. Jeśli w bazie są już sale – nic nie robi.
- */
 @Component
 public class DataInitializer implements CommandLineRunner {
 
@@ -44,7 +40,6 @@ public class DataInitializer implements CommandLineRunner {
         Artist unknown = artistRepository.save(new Artist("Autor nieznany", null));
         Artist student = artistRepository.save(new Artist("Jan Kowalski", "Przykładowy artysta"));
 
-        // modelUrl = null -> frontend pokaże zastępczą bryłę, dopóki nie wgramy modelu.
         exhibitRepository.save(new Exhibit("Błękitna sfera", "Szklana kula na postumencie",
                 ExhibitCategory.SCULPTURE, 2021, null, 0, sculpture, student));
         exhibitRepository.save(new Exhibit("Miedziany stożek", "Forma z blachy miedzianej",

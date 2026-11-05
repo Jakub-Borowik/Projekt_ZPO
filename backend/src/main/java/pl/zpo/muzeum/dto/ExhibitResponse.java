@@ -4,7 +4,6 @@ import pl.zpo.muzeum.model.Artist;
 import pl.zpo.muzeum.model.Exhibit;
 import pl.zpo.muzeum.model.ExhibitCategory;
 
-/** Eksponat w formie JSON – z nazwą sali i artysty, żeby frontend nie musiał ich doczytywać. */
 public record ExhibitResponse(
         Long id,
         String name,
