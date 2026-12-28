@@ -26,23 +26,15 @@ Każda sala ma określoną liczbę ponumerowanych postumentów, a na każdym mo�
 
 ### Co już działa
 
-- **Sale**: dodawanie, edycja i usuwanie, z liczbą postumentów od 1 do 50
-- **Eksponaty**: opis, kategoria, rok powstania, autor i miejsce w sali
-- **Artyści**: baza autorów przypisywanych do eksponatów
-- **Modele 3D**: wgrywanie plików `.glb` i `.gltf` do 50 MB
-- **Pilnowanie zasad**: jeden eksponat na postument i brak możliwości usunięcia sali, w której coś stoi
-- **Czytelne błędy** w jednolitym formacie JSON
-- **Przykładowe dane** dodawane przy pierwszym uruchomieniu
+Na razie zrobiłem cały backend. Można w nim:
 
-### Plan
+- dodawać, edytować i usuwać sale (od 1 do 50 postumentów)
+- dodawać eksponaty z opisem, kategorią, rokiem i autorem
+- prowadzić listę artystów
+- wgrywać modele 3D w formatach `.glb` i `.gltf` (do 50 MB)
 
-- [x] REST API i baza danych
-- [x] Wgrywanie modeli 3D
-- [x] Testy integracyjne
-- [ ] Widok sal i eksponatów w 3D
-- [ ] Karta eksponatu z opisem i autorem
-- [ ] Panel do zarządzania kolekcją
-- [ ] Zrzuty ekranu i wersja demo
+Na jednym postumencie może stać tylko jeden eksponat, a sali nie da się usunąć, dopóki coś w niej stoi.
+Przy pierwszym uruchomieniu do bazy dodają się przykładowe dane, żeby było na czym testować.
 
 ## Architektura
 
@@ -112,7 +104,7 @@ DB_USERNAME=twoj_uzytkownik
 DB_PASSWORD=twoje_haslo
 ```
 
-Tabele utworzą się same przy starcie. Plik `.env` jest w `.gitignore`, więc nie trafi do repozytorium.
+Tabele utworzą się same przy starcie.
 
 ### 3. Uruchom
 
